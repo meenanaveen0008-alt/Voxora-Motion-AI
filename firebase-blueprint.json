@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Authenticated NVN Creator profile preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["HINGLISH", "HINDI", "ENGLISH"]
+        },
+        "defaultVoice": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "defaultVoice", "createdAt", "updatedAt"]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Cloud-backed Voxora Motion AI video project, script, storyboard, export config, and editor settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "toolType": { "type": "string" },
+        "prompt": { "type": "string" },
+        "script": { "type": "string" },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1"]
+        },
+        "durationSeconds": { "type": "integer" },
+        "visualStyle": { "type": "string" },
+        "voiceProfile": { "type": "string" },
+        "subtitleLanguage": { "type": "string" },
+        "musicMood": { "type": "string" },
+        "colorGrade": { "type": "string" },
+        "playbackSpeed": { "type": "number" },
+        "resolution": { "type": "string" },
+        "fps": { "type": "integer" },
+        "audioBitrateKbps": { "type": "integer" },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "READY", "EXPORTED"]
+        },
+        "providerMode": { "type": "string" },
+        "sceneLines": { "type": "array" },
+        "localOutputPath": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId", "title", "toolType", "prompt", "script", "aspectRatio",
+        "durationSeconds", "visualStyle", "voiceProfile", "subtitleLanguage",
+        "musicMood", "colorGrade", "playbackSpeed", "status", "providerMode",
+        "sceneLines", "createdAt", "updatedAt"
+      ]
+    },
+    "CaptionSegment": {
+      "title": "CaptionSegment",
+      "description": "Time-aligned original and translated caption cue for a project",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "startMs": { "type": "integer" },
+        "endMs": { "type": "integer" },
+        "sourceLanguage": { "type": "string" },
+        "targetLanguage": { "type": "string" },
+        "originalText": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "orderIndex", "startMs", "endMs", "sourceLanguage", "targetLanguage", "originalText", "translatedText", "updatedAt"]
+    },
+    "ExportRecord": {
+      "title": "ExportRecord",
+      "description": "Download and export history item for rendered MP4/WAV/PNG outputs",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "resolution": { "type": "string" },
+        "fps": { "type": "integer" },
+        "audioBitrateKbps": { "type": "integer" },
+        "aspectRatio": { "type": "string" },
+        "fileName": { "type": "string" },
+        "localPath": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["EXPORTED", "SHARED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "projectId", "projectTitle", "resolution", "fps", "audioBitrateKbps", "aspectRatio", "fileName", "localPath", "status", "createdAt"]
+    },
+    "VoiceCommandLog": {
+      "title": "VoiceCommandLog",
+      "description": "NVN AI bilingual voice assistant command log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transcript": { "type": "string" },
+        "language": { "type": "string" },
+        "intentAction": { "type": "string" },
+        "assistantReply": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "transcript", "language", "intentAction", "assistantReply", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Creator preferences and studio defaults"
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "Cloud-synced video projects and timelines"
+    },
+    "/users/{userId}/projects/{projectId}/captions/{captionId}": {
+      "schema": { "$ref": "#/entities/CaptionSegment" },
+      "description": "Time-aligned original and translated captions"
+    },
+    "/users/{userId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/ExportRecord" },
+      "description": "Download and export history"
+    },
+    "/users/{userId}/voiceCommands/{commandId}": {
+      "schema": { "$ref": "#/entities/VoiceCommandLog" },
+      "description": "Recent NVN AI voice interactions"
+    }
+  }
+}

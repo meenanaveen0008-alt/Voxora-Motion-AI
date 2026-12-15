@@ -1,0 +1,6 @@
+{
+  "name": "Voxora Motion AI",
+  "description": "NVN AI voice-controlled creative assistant and video studio with Hindi/English voice commands, AI script & storyboard generator, visual & audio tools, professional editor, and cloud project backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
